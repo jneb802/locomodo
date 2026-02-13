@@ -1,0 +1,24 @@
+# Locomodo configuration
+# Copy to locomodo.toml and edit for your setup.
+
+# Shared model store directory (avoids double-downloads across endpoints).
+# Optional — omit to use each ollama instance's default.
+# model_dir = "/data/ollama/models"
+
+# Bind address for all endpoints (default: 0.0.0.0 = all interfaces).
+# Use 127.0.0.1 to restrict to localhost only.
+bind_address = "0.0.0.0"
+
+# Define one [[endpoint]] per GPU/role you want to serve.
+
+[[endpoint]]
+name  = "coding"
+model = "qwen3-coder:30b"
+gpu   = 0           # CUDA_VISIBLE_DEVICES index; omit or -1 for CPU
+port  = 11434
+
+[[endpoint]]
+name  = "general"
+model = "llama3.1:8b"
+gpu   = 1
+port  = 11435
